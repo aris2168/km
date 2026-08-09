@@ -29,6 +29,13 @@
 ## Known scope limitation
 - "Όλα τα μέλη" περιορίζεται στα μέλη που εμφανίζονται δημόσια (έχουν ποστάρει), επειδή το φόρουμ δεν εκθέτει λίστα μελών/profiles σε επισκέπτες. Πλήρης λίστα θα απαιτούσε login ή REST API key.
 
+## Predictions feature (2026-06)
+- Νέο tab «Προβλέψεις → Excel». Ο χρήστης δίνει το link της πρώτης πρόβλεψης· το backend κάνει login στο φόρουμ (KM_USERNAME/KM_PASSWORD στο .env), βρίσκει τη σελίδα εκκίνησης (findComment), σαρώνει από εκεί μέχρι το τελευταίο post του topic.
+- Το topic προβλέψεων είναι κλειστό για guests (IPS error 2F173/H) → απαιτείται login. Επιβεβαιωμένο login flow: GET /login/ csrfKey → POST auth/password/remember_me/_processLogin.
+- Κρατά την ΤΕΛΕΥΤΑΙΑ έγκυρη πρόβλεψη ανά χρήστη. Normalizer μετατρέπει 2-1/2_1/2 1/2:1/δυο ενα/δυο με ενα/τρία μηδέν κλπ → κανονική μορφή "A-B" (0-20, όχι δύο διψήφια, αποφυγή ετών/ωρών).
+- Excel: Username | Αρχικό κείμενο | Πρόβλεψη. Endpoints: /api/predictions/{start,status,download}.
+- Verified: pages 156-158 → 53 users, 53 valid predictions; Excel inspected; UI screenshots (both tabs + full flow).
+
 ## Backlog / next
 - P1: full topic pagination (scan όλες τις σελίδες κάθε topic, όχι μόνο 1η) για μεγαλύτερη κάλυψη μελών.
 - P2: optional login/API-key mode για πραγματικά ΟΛΑ τα μέλη.
